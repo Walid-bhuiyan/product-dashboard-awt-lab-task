@@ -3,6 +3,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { Product } from "@/types/product";
+import Button from "@/custom_components/Button";
 import ErrorMessage from "@/custom_components/ErrorMessage";
 import { getErrorMessages } from "@/utils/getErrorMessages";
 
@@ -36,28 +37,33 @@ export default function PriceStockForm({ product, reloadProduct }: priceStockFor
         setSubmitting(false)
     }
 
+    const inputStyle = (field: string) => {
+        const border = (errorMsg.some((m) => m.startsWith(field))) ? "border-red-600 dark:border-red-400" : "border-gray-400 dark:border-gray-600"
+        return "block w-full mt-1 px-3 py-2 rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-brand dark:bg-gray-800 " + border
+    }
+
     return (
-        <form onSubmit={(e) => {
+        <form className="max-w-sm flex flex-col gap-4" onSubmit={(e) => {
             e.preventDefault()
             updatePriceStock()
         }}>
             <ErrorMessage messages={errorMsg}></ErrorMessage>
 
-            <label>
-                Price: < input className="border-2 my-2" type="number" step="any" value={price} onChange={(e) => {
+            <label className="font-semibold">
+                Price:
+                <input className={inputStyle("price")} type="number" step="any" value={price} onChange={(e) => {
                     setPrice(e.target.value)
                 }}></input>
             </label>
-            <br></br>
 
-            <label>
-                Stock: < input className="border-2 my-2" type="number" step="any" value={stock} onChange={(e) => {
+            <label className="font-semibold">
+                Stock:
+                <input className={inputStyle("stock")} type="number" step="any" value={stock} onChange={(e) => {
                     setStock(e.target.value)
                 }}></input>
             </label>
-            <br></br>
 
-            <button type="submit" className="border-2 px-2 my-2" disabled={submitting}>Update</button>
+            <Button type="submit" disabled={submitting}>{(submitting) ? "Updating..." : "Update"}</Button>
         </form>
     )
 }

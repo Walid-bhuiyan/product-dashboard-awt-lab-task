@@ -24,22 +24,27 @@ export default async function Home() {
 
     return (
         <>
-            <h1 className="text-3xl font-bold">Product Inventory</h1>
-            <p className="mb-4">Keep track of every product in one place.</p>
+            <h1 className="text-4xl font-bold text-blue-600 dark:text-blue-400">Product Inventory</h1>
+            <p className="my-4 text-gray-600 dark:text-gray-300">Keep track of every product in one place.</p>
 
             <ErrorMessage messages={errorMsg}></ErrorMessage>
 
-            <p>
-                Total products: {totalProducts}
-            </p>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div className="p-4 rounded-lg border border-gray-300 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
+                    <p>Total products</p>
+                    <p className="text-3xl font-bold">{totalProducts}</p>
+                </div>
 
-            <p>
-                Active products: {activeProducts}
-            </p>
+                <div className="p-4 rounded-lg border border-gray-300 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
+                    <p>Active products</p>
+                    <p className="text-3xl font-bold">{activeProducts}</p>
+                </div>
 
-            <p>
-                Total stock: {totalStock}
-            </p>
+                <div className="p-4 rounded-lg border border-gray-300 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
+                    <p>Total stock</p>
+                    <p className="text-3xl font-bold">{totalStock}</p>
+                </div>
+            </div>
         </>
     );
 }

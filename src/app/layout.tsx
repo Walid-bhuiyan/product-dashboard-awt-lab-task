@@ -18,15 +18,25 @@ export const metadata: Metadata = {
   description: "Manage products, stock and categories",
 };
 
+const themeScript = `
+  if (localStorage.getItem("theme") === "dark") {
+    document.documentElement.classList.add("dark");
+  }
+`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <head>
+        < script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-full flex flex-col bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
         <Navbar></Navbar>
-        <main className="p-6">
+        <main className="w-full max-w-6xl mx-auto px-4 py-6 lg:px-8">
           {children}
         </main>
       </body>

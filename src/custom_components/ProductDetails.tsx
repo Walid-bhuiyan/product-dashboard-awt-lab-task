@@ -4,8 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import axios from "axios";
 import { Product } from "@/types/product";
-import ErrorMessage from "@/custom_components/ErrorMessage";
+import Button from "@/custom_components/Button";
+import ProductStatus from "@/custom_components/ProductStatus";
 import PriceStockForm from "@/custom_components/PriceStockForm";
+import ErrorMessage from "@/custom_components/ErrorMessage";
 import { getErrorMessages } from "@/utils/getErrorMessages";
 
 export default function ProductDetails({ id }: { id: string }) {
@@ -48,13 +50,15 @@ export default function ProductDetails({ id }: { id: string }) {
             <ErrorMessage messages={errorMsg}></ErrorMessage>
 
             {
-                (product == null && errorMsg.length == 0) ? (<p>Loading...</p>) : (<p></p>)
+                (product == null && errorMsg.length == 0) ? (<div className="h-56 rounded-lg bg-gray-300 animate-pulse dark:bg-gray-700"></div>) : (<p></p>)
             }
 
             {
                 (product) ? (
-                    <div>
-                        <h1 className="text-2xl font-bold mb-4">{product.name}</h1>
+                    <div className="p-4 rounded-lg border border-gray-300 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
+                        <h1 className="text-2xl font-bold">{product.name}</h1>
+
+                        <ProductStatus product={product}></ProductStatus>
 
                         <p>
                             Id: {product.id}
@@ -77,10 +81,6 @@ export default function ProductDetails({ id }: { id: string }) {
                         </p>
 
                         <p>
-                            Status: {(product.isActive) ? "Active" : "Inactive"}
-                        </p>
-
-                        <p>
                             Created at: {product.createdAt}
                         </p>
 
@@ -88,16 +88,18 @@ export default function ProductDetails({ id }: { id: string }) {
                             Updated at: {product.updatedAt}
                         </p>
 
-                        <button className="border-2 px-2 my-2" onClick={toggleActive}>Toggle Active</button>
-                                                < Link href={"/products/" + product.id + "/edit"} prefetch={false} className="underline mx-2">Edit</Link>
+                        <div className="flex flex-wrap items-center gap-4 my-4">
+                            <Button variant="secondary" onClick={toggleActive}>Toggle Active</Button>
+                            <Link href={"/products/" + product.id + "/edit"} prefetch={false} className="text-brand underline hover:text-brand-dark dark:text-blue-400 dark:hover:text-blue-300">Edit</Link>
+                        </div>
 
-                        <h2 className="text-xl font-bold">Update price and stock</h2>
+                        <h2 className="text-xl font-bold mb-2">Update price and stock</h2>
                         <PriceStockForm key={product.updatedAt} product={product} reloadProduct={loadProduct}></PriceStockForm>
                     </div>
                 ) : (<p></p>)
             }
 
-            < Link href="/products" prefetch={false} className="underline">Back to products</Link>
+            <Link href="/products" prefetch={false} className="inline-block mt-4 text-brand underline hover:text-brand-dark dark:text-blue-400 dark:hover:text-blue-300">Back to products</Link>
         </>
     )
 }

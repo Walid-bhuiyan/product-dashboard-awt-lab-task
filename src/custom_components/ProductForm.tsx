@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ProductFormData } from "@/types/product";
+import Button from "@/custom_components/Button";
 import ErrorMessage from "@/custom_components/ErrorMessage";
 
 interface productFormProps {
@@ -28,15 +29,21 @@ export default function ProductForm({ initialValues, submitData }: productFormPr
         setSubmitting(false)
     }
 
+    const inputStyle = (field: string) => {
+        const border = (errorMsg.some((m) => m.startsWith(field))) ? "border-red-600 dark:border-red-400" : "border-gray-400 dark:border-gray-600"
+        return "block w-full mt-1 px-3 py-2 rounded-lg border bg-white focus:outline-none focus:ring-2 focus:ring-brand dark:bg-gray-800 " + border
+    }
+
     return (
-        <form onSubmit={(e) => {
+        <form className="max-w-xl flex flex-col gap-4 p-4 rounded-lg border border-gray-300 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900" onSubmit={(e) => {
             e.preventDefault()
             handleSubmit()
         }}>
             <ErrorMessage messages={errorMsg}></ErrorMessage>
 
-            <label>
-                Name: < input className="border-2 my-2" type="text" value={formData.name} onChange={(e) => {
+            <label className="font-semibold">
+                Name:
+                <input className={inputStyle("name")} type="text" value={formData.name} onChange={(e) => {
                     setFormData(
                         {
                             ...formData,
@@ -45,10 +52,10 @@ export default function ProductForm({ initialValues, submitData }: productFormPr
                     )
                 }}></input>
             </label>
-            <br></br>
 
-            <label>
-                Description (optional): < input className="border-2 my-2" type="text" value={formData.description} onChange={(e) => {
+            <label className="font-semibold">
+                Description (optional):
+                <input className={inputStyle("description")} type="text" value={formData.description} onChange={(e) => {
                     setFormData(
                         {
                             ...formData,
@@ -57,10 +64,10 @@ export default function ProductForm({ initialValues, submitData }: productFormPr
                     )
                 }}></input>
             </label>
-            <br></br>
 
-            <label>
-                Price: < input className="border-2 my-2" type="number" step="any" value={formData.price} onChange={(e) => {
+            <label className="font-semibold">
+                Price:
+                <input className={inputStyle("price")} type="number" step="any" value={formData.price} onChange={(e) => {
                     setFormData(
                         {
                             ...formData,
@@ -69,10 +76,10 @@ export default function ProductForm({ initialValues, submitData }: productFormPr
                     )
                 }}></input>
             </label>
-            <br></br>
 
-            <label>
-                Stock (optional): < input className="border-2 my-2" type="number" step="any" value={formData.stock} onChange={(e) => {
+            <label className="font-semibold">
+                Stock (optional):
+                <input className={inputStyle("stock")} type="number" step="any" value={formData.stock} onChange={(e) => {
                     setFormData(
                         {
                             ...formData,
@@ -81,10 +88,10 @@ export default function ProductForm({ initialValues, submitData }: productFormPr
                     )
                 }}></input>
             </label>
-            <br></br>
 
-            <label>
-                Category: < input className="border-2 my-2" type="text" value={formData.category} onChange={(e) => {
+            <label className="font-semibold">
+                Category:
+                <input className={inputStyle("category")} type="text" value={formData.category} onChange={(e) => {
                     setFormData(
                         {
                             ...formData,
@@ -93,10 +100,9 @@ export default function ProductForm({ initialValues, submitData }: productFormPr
                     )
                 }}></input>
             </label>
-            <br></br>
 
-            <label>
-                < input type="checkbox" checked={formData.isActive} onChange={(e) => {
+            <label className="font-semibold">
+                <input type="checkbox" className="accent-brand" checked={formData.isActive} onChange={(e) => {
                     setFormData(
                         {
                             ...formData,
@@ -105,9 +111,8 @@ export default function ProductForm({ initialValues, submitData }: productFormPr
                     )
                 }}></input> Active
             </label>
-            <br></br>
 
-            <button type="submit" className="border-2 px-2 my-2" disabled={submitting}>Save</button>
+            <Button type="submit" disabled={submitting}>{(submitting) ? "Saving..." : "Save"}</Button>
         </form>
     )
 }

@@ -34,7 +34,7 @@ export default async function CategoryPage({ params }: {
 
             {
                 (products.length == 0 && errorMsg.length == 0) ? (<p>No products yet</p>) : (
-                    <div className="grid grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                         {
                             products.map((p) => (
                                 <ProductCard key={p.id} product={p}></ProductCard>
@@ -44,7 +44,7 @@ export default async function CategoryPage({ params }: {
                 )
             }
 
-            < Link href="/products" prefetch={false} className="underline">Back to products</Link>
+            <Link href="/products" prefetch={false} className="inline-block mt-4 text-brand underline hover:text-brand-dark dark:text-blue-400 dark:hover:text-blue-300">Back to products</Link>
         </>
     )
 }

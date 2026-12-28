@@ -57,7 +57,7 @@ export default function EditProduct({ id }: { id: string }) {
             <ErrorMessage messages={errorMsg}></ErrorMessage>
 
             {
-                (product == null && errorMsg.length == 0) ? (<p>Loading...</p>) : (<p></p>)
+                (product == null && errorMsg.length == 0) ? (<div className="h-56 max-w-xl rounded-lg bg-gray-300 animate-pulse dark:bg-gray-700"></div>) : (<p></p>)
             }
 
             {
@@ -75,7 +75,7 @@ export default function EditProduct({ id }: { id: string }) {
                 ) : (<p></p>)
             }
 
-            < Link href={"/products/" + id} prefetch={false} className="underline">Back to details</Link>
+            <Link href={"/products/" + id} prefetch={false} className="inline-block mt-4 text-brand underline hover:text-brand-dark dark:text-blue-400 dark:hover:text-blue-300">Back to details</Link>
         </>
     )
 }
