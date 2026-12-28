@@ -89,6 +89,7 @@ export default function ProductDetails({ id }: { id: string }) {
                         </p>
 
                         <button className="border-2 px-2 my-2" onClick={toggleActive}>Toggle Active</button>
+                                                < Link href={"/products/" + product.id + "/edit"} prefetch={false} className="underline mx-2">Edit</Link>
 
                         <h2 className="text-xl font-bold">Update price and stock</h2>
                         <PriceStockForm key={product.updatedAt} product={product} reloadProduct={loadProduct}></PriceStockForm>
