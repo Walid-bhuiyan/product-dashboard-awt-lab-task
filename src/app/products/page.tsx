@@ -63,6 +63,32 @@ export default function Products() {
         loadData()
     }, [])
 
+    const toggleActive = async (id: number) => {
+        try {
+            const response = await axios.patch("http://localhost:4000/products/" + id + "/toggle")
+            setProducts(products.map((p) => (p.id == id) ? response.data.data : p))
+            setErrorMsg([])
+        }
+        catch (error) {
+            setErrorMsg(getErrorMessages(error))
+        }
+    }
+
+    const deleteProduct = async (id: number) => {
+        if (!confirm("Are you sure you want to delete this product?")) {
+            return
+        }
+
+        try {
+            await axios.delete("http://localhost:4000/products/" + id)
+            setProducts(products.filter((p) => p.id != id))
+            setErrorMsg([])
+        }
+        catch (error) {
+            setErrorMsg(getErrorMessages(error))
+        }
+    }
+
     return (
         <>
             <h1 className="text-2xl font-bold mb-4">Products</h1>
@@ -97,7 +123,7 @@ export default function Products() {
                         <div className="grid grid-cols-3 gap-4">
                             {
                                 products.map((p) => (
-                                    <ProductCard key={p.id} product={p}></ProductCard>
+                                    <ProductCard key={p.id} product={p} toggleActive={toggleActive} deleteProduct={deleteProduct}></ProductCard>
                                 ))
                             }
                         </div>
